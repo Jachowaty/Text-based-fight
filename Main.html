@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Układ strony</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="layout">
+        <div class="main-row">
+            <div class="col-double">
+                <div class="col">
+                    <div class="col-header">Player</div>
+                    <div class="col-content">
+                        <table>
+                            <tr class="table-header">
+                                <td colspan="2" id="playerClass">Stats</td>
+                            </tr>
+                            <tr>
+                                <td>HP:</td>
+                                <td id="playerHp"></td>
+                            </tr>
+                            <tr>
+                                <td>Int:</td>
+                                <td id="playerInt"></td>
+                            </tr>
+                            <tr>
+                                <td>Str:</td>
+                                <td id="playerStr"></td>
+                            </tr>
+                            <tr>
+                                <td>Dex:</td>
+                                <td id="playerDex"></td>
+                            </tr>
+                            <tr>
+                                <td>Def:</td>
+                                <td id="playerDef"></td>
+                            </tr>
+                            <tr>
+                                <td>Will:</td>
+                                <td id="playerWill"></td>
+                            </tr>
+                        </table>
+                    <div class="effects-container" id="playerEffectsContainer"></div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="col-header">Actions</div>
+                    <div class="col-content">
+                        <div class="action-section">
+                            <div class="section-header">Attack</div>
+                            <div class="button-grid">
+                                <button id="quickAttack">Quick Attack</button>
+                                <button id="ability1">ability1</button>
+                                <button id="ability2">ability2</button>
+                                <button id="ability3">ability3</button>
+                            </div>
+                        </div>
+
+                        <div class="action-section">
+                            <div class="section-header">Defense</div>
+                            <div class="button-grid">
+                                <button id="defensiveAbility1">defensiveAbility1</button>
+                                <button id="defensiveAbility2">defensiveAbility2</button>
+                                <button id="defensiveAbility3">defensiveAbility3</button>
+                                <button id="healthPotion">Health Potion</button>                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="col-header">Enemy</div>
+                <div class="col-content">
+                    <table>
+                        <tr class="table-header">
+                            <td colspan="2" id="enemyName">Stats</td>
+                        </tr>
+                        <tr>
+                            <td>HP:</td>
+                            <td id="enemyHp"></td>
+                        </tr>
+                        <tr>
+                            <td>Int:</td>
+                            <td id="enemyInt"></td>
+                        </tr>
+                        <tr>
+                            <td>Str:</td>
+                            <td id="enemyStr"></td>
+                        </tr>
+                        <tr>
+                            <td>Dex:</td>
+                            <td id="enemyDex"></td>
+                        </tr>
+                        <tr>
+                            <td>Def:</td>
+                            <td id="enemyDef"></td>
+                        </tr>
+                        <tr>
+                            <td>Will:</td>
+                            <td id="enemyWill"></td>
+                        </tr>
+                    </table>
+                    <div class="effects-container" id="enemyEffectsContainer"></div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="col-header">Battle</div>
+                <div class="col-content">
+                    <p id="battleLog"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="effects.js"></script>
+    <script src="abilities.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
