@@ -5,7 +5,7 @@ let playerStrength;
 let playerDexterity;
 let playerDefense;
 let playerWill;
-let gold;
+let playerGold;
 
 function loadPlayerData() {
     let data = localStorage.getItem("playerData");
@@ -20,12 +20,28 @@ function loadPlayerData() {
         playerDexterity = playerData.dexterity;
         playerDefense = playerData.defense;
         playerWill = playerData.will;
-        gold = playerData.gold;
+        playerGold = playerData.gold;
         
         return true;
     }
     
     return false;
+}
+
+function savePlayerData() {
+    let playerData = {
+        classChoice: classChoice,
+        health: playerHealth,
+        intelligence: playerIntelligence,
+        strength: playerStrength,
+        dexterity: playerDexterity,
+        defense: playerDefense,
+        will: playerWill,
+        gold: playerGold
+    };
+    
+    localStorage.setItem("playerData", JSON.stringify(playerData));
+    console.log("Player data saved");
 }
 
 function updateStats() {
@@ -36,7 +52,7 @@ function updateStats() {
     document.getElementById("playerDex").innerHTML = playerDexterity;
     document.getElementById("playerDef").innerHTML = playerDefense;
     document.getElementById("playerWill").innerHTML = playerWill;
-    document.getElementById("playerGold").innerHTML = gold;
+    document.getElementById("playerGold").innerHTML = playerGold;
 }
 
 function newGame() {
@@ -54,6 +70,48 @@ function initialise() {
     } else {
         updateStats();
     }
+}
+
+function trainInt(){
+    if (playerGold < 50){
+        alert("You can't afford to train")
+    }else if (playerIntelligence >= 25){
+        alert("You already know as much as the wizard")
+    }else{
+        playerGold -= 50
+        playerIntelligence += 1
+        alert("The wizard taught you a few things")
+    }
+    savePlayerData();
+    updateStats();
+}
+
+function trainStr(){
+    if (playerGold < 50){
+        alert("You can't afford to train")
+    }else if (playerStrength >= 25){
+        alert("You are already as strong as the trainer")
+    }else{
+        playerGold -= 50
+        playerStrength += 1
+        alert("You trained with the trainer")
+    }
+    savePlayerData();
+    updateStats();
+}
+
+function trainDex(){
+    if (playerGold < 50){
+        alert("You can't afford to train")
+    }else if (playerDexterity >= 25){
+        alert("Your speed is equal to the ranger's")
+    }else{
+        playerGold -= 50
+        playerDexterity += 1
+        alert("You ran with the ranger")
+    }
+    savePlayerData();
+    updateStats();
 }
 
 initialise();

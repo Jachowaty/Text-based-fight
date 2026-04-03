@@ -268,6 +268,15 @@ function getEnemyAttacks() {
 
 // ============================================= UI Update =============================================
 
+function addBattleLog(message) {
+    let log = document.getElementById("battleLog");
+    log.innerHTML += message;
+    let lines = log.innerHTML.split("<br>");
+    if (lines.length > 50) {
+        log.innerHTML = lines.slice(lines.length - 10).join("<br>");
+    }
+}
+
 function updateStats() {
     document.getElementById("playerClass").innerHTML = classChoice;
     document.getElementById("playerHp").innerHTML = playerHealth;
@@ -306,13 +315,13 @@ function playerAttack(attackFunction, attackName) {
     bonusDamage = 0;
     enemyHealth -= damage;
     console.log("Used " + attackName + " and dealt " + damage + " damage");
-    document.getElementById("battleLog").innerHTML += "Player used " + attackName + " and dealt " + damage + " damage!<br>";
+    addBattleLog("Player used " + attackName + " and dealt " + damage + " damage!<br>");
     activateEffect();
     updateStats();
     
     if (enemyHealth <= 0) {
     playerGold += reward
-    document.getElementById("battleLog").innerHTML += "Player defeated " + enemyName + "<br>==============================<br><br>";
+    addBattleLog("Player defeated " + enemyName + "<br>==============================<br><br>");
         alert("Player defeated " + enemyName);
         console.log("Battle end");
         newEnemy();
@@ -327,7 +336,7 @@ let randomIndex = Math.floor(Math.random() * enemyAttacks.length);
 let attack = enemyAttacks[randomIndex];
 
     if (stunDuration > 0) {
-        document.getElementById("battleLog").innerHTML += "Enemy is stunned<br><br>";
+        addBattleLog("Enemy is stunned<br><br>");
         console.log("Enemy is stunned");
         stunDuration--;
         lowerCooldowns();
@@ -339,7 +348,7 @@ let attack = enemyAttacks[randomIndex];
     if (nullifyNextAttack) {
         damage = 0;
         console.log("Enemy attack was nullified!");
-        document.getElementById("battleLog").innerHTML += "Enemy attack was nullified!<br><br>";
+        addBattleLog("Enemy attack was nullified!<br><br>");
         lowerCooldowns();
         updateStats();
         nullifyNextAttack = false;
@@ -354,7 +363,7 @@ let attack = enemyAttacks[randomIndex];
 
     playerHealth -= damage;
     console.log("Enemy used " + attack.name + " and dealt " + damage + " damage!");
-    document.getElementById("battleLog").innerHTML += "Enemy used " + attack.name + " and dealt " + damage + " damage!<br><br>";
+    addBattleLog("Enemy used " + attack.name + " and dealt " + damage + " damage!<br><br>");
     
     savePlayerData();
     lowerCooldowns();
@@ -394,6 +403,10 @@ function lowerCooldowns() {
     if (ability1Cooldown > 0) ability1Cooldown--;
     if (ability2Cooldown > 0) ability2Cooldown--;
     if (ability3Cooldown > 0) ability3Cooldown--;
+
+    if (defensiveAbility1Cooldown > 0) defensiveAbility1Cooldown--;
+    if (defensiveAbility2Cooldown > 0) defensiveAbility2Cooldown--;
+    if (defensiveAbility3Cooldown > 0) defensiveAbility3Cooldown--;
 }
 
 function activateEffect() {
@@ -461,6 +474,7 @@ healthPotionButton.addEventListener("click", function() {
 defensiveAbility1Button.addEventListener("click", function() {
     if (defensiveAbility1Cooldown > 0) {
         alert("Ability still on cooldown for: " + defensiveAbility1Cooldown + " turns!");
+        return;
     }else {
         let ability = defensiveAbilities[classChoice].ability1;
         defensiveAbility1Cooldown = defensiveAbilities[classChoice].ability1.cooldown + 1;
@@ -468,10 +482,10 @@ defensiveAbility1Button.addEventListener("click", function() {
         if (ability.nullifyChance() > 85) {
             nullifyNextAttack = true;
             console.log("Next attack will be nullified!");
-            document.getElementById("battleLog").innerHTML += ability.name + " worked perfectly and will nullify the next attack<br>";
+            addBattleLog(ability.name + " worked perfectly and will nullify the next attack<br>");
         }else {
             console.log(ability.name + " failed to nullify the attack.");
-            document.getElementById("battleLog").innerHTML += ability.name + " will decrease the next damage taken<br>";
+            addBattleLog(ability.name + " will decrease the next damage taken<br>");
             reducedDamage += 15;
         }
     }
@@ -482,6 +496,7 @@ defensiveAbility1Button.addEventListener("click", function() {
 defensiveAbility2Button.addEventListener("click", function() {
     if (defensiveAbility2Cooldown > 0) {
         alert("Ability still on cooldown for: " + defensiveAbility2Cooldown + " turns!");
+        return;
     }else {
         let ability = defensiveAbilities[classChoice].ability2;
         defensiveAbility2Cooldown = defensiveAbilities[classChoice].ability2.cooldown + 1;
@@ -490,10 +505,10 @@ defensiveAbility2Button.addEventListener("click", function() {
             nullifyNextAttack = true;
             bonusDamage += 5;
             console.log("Next attack will be nullified!");
-            document.getElementById("battleLog").innerHTML += ability.name + " was successful and will nullify the next attack and grant bonus damage<br>";
+            addBattleLog(ability.name + " was successful and will nullify the next attack and grant bonus damage<br>");
         } else {
             console.log(ability.name + " failed.");
-            document.getElementById("battleLog").innerHTML += ability.name + " failed.<br>";
+            addBattleLog(ability.name + " failed.<br>");
         }
     }
     activateEffect();
@@ -503,6 +518,7 @@ defensiveAbility2Button.addEventListener("click", function() {
 defensiveAbility3Button.addEventListener("click", function() {
     if (defensiveAbility3Cooldown > 0) {
         alert("Ability still on cooldown for: " + defensiveAbility3Cooldown + " turns!");
+        return;
     }else {
         let ability = defensiveAbilities[classChoice].ability3;
         defensiveAbility3Cooldown = defensiveAbilities[classChoice].ability3.cooldown + 1;
@@ -520,7 +536,7 @@ fleeButton.addEventListener("click", function() {
         alert("You escaped successfully!");
         window.location.href = "town.html";
     } else {
-        document.getElementById("battleLog").innerHTML += "Failed to flee!<br>";
+        addBattleLog("Failed to flee!<br>");
         enemyTurn();
     }
 });
