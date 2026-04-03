@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Układ strony</title>
+    <title>Battle</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -41,6 +41,10 @@
                                 <td>Will:</td>
                                 <td id="playerWill"></td>
                             </tr>
+                            <tr>
+                                <td>Gold:</td>
+                                <td id="playerGold"></td>
+                            </tr>
                         </table>
                     <div class="effects-container" id="playerEffectsContainer"></div>
                     </div>
@@ -68,6 +72,14 @@
                                 <button id="healthPotion">Health Potion</button>                                
                             </div>
                         </div>
+
+                        <div class="action-section">
+                            <div class="section-header">Other</div>
+                            <div class="button-grid">
+                                <button id="fleeButton" class="flee-button"> Flee to Town</button>
+                            </div>
+                        </div>
+                        <button class="delete-data-button" onclick="deletePlayerData()" title="WARNING: This will delete all your progress!">🗑️</button>
                     </div>
                 </div>
             </div>
@@ -102,6 +114,10 @@
                         <tr>
                             <td>Will:</td>
                             <td id="enemyWill"></td>
+                        </tr>
+                        <tr>
+                            <td>Reward:</td>
+                            <td id="enemyReward"></td>
                         </tr>
                     </table>
                     <div class="effects-container" id="enemyEffectsContainer"></div>

@@ -6,6 +6,7 @@ let playerStrength;
 let playerDexterity;
 let playerDefense;
 let playerWill;
+let playerGold = 0;
 
 let bonusDamage = 0;
 let reducedDamage = 0;
@@ -20,6 +21,7 @@ let enemyStrength;
 let enemyDexterity;
 let enemyDefense;
 let enemyWill;
+let reward;
 let enemyAttacks = [];
 
 let classChoice;
@@ -34,6 +36,7 @@ let defensiveAbility1Button = document.getElementById("defensiveAbility1");
 let defensiveAbility2Button = document.getElementById("defensiveAbility2");
 let defensiveAbility3Button = document.getElementById("defensiveAbility3");
 let healthPotionButton = document.getElementById("healthPotion");
+let fleeButton = document.getElementById("fleeButton");
 
 // ============================================= Cooldowns =============================================
 
@@ -98,7 +101,8 @@ let enemies = {
         minDex: 5,
         dexPotential: 3,
         defense: 4,
-        will: 3
+        will: 3,
+        reward: 15
     },
     "Skeleton": {
         class: "ranged",
@@ -111,7 +115,8 @@ let enemies = {
         minDex: 4,
         dexPotential: 3,
         defense: 6,
-        will: 2
+        will: 2,
+        reward: 15
     },
     "Orc": {
         class: "melee",
@@ -124,7 +129,8 @@ let enemies = {
         minDex: 2,
         dexPotential: 2,
         defense: 12,
-        will: 4
+        will: 4,
+        reward: 30
     },
     "Dark Mage": {
         class: "magic",
@@ -137,7 +143,8 @@ let enemies = {
         minDex: 3,
         dexPotential: 2,
         defense: 3,
-        will: 14
+        will: 14,
+        reward: 20
     },
     "Troll": {
         class: "melee",
@@ -150,7 +157,8 @@ let enemies = {
         minDex: 1,
         dexPotential: 1,
         defense: 16,
-        will: 2
+        will: 2,
+        reward: 50
     },
     "Assassin": {
         class: "ranged",
@@ -163,7 +171,8 @@ let enemies = {
         minDex: 10,
         dexPotential: 5,
         defense: 7,
-        will: 8
+        will: 8,
+        reward: 35
     },
     "Dragon": {
         class: "magic",
@@ -176,7 +185,8 @@ let enemies = {
         minDex: 5,
         dexPotential: 3,
         defense: 18,
-        will: 16
+        will: 16,
+        reward: 100
     },
     "Wolf": {
         class: "melee",
@@ -189,7 +199,8 @@ let enemies = {
         minDex: 7,
         dexPotential: 4,
         defense: 3,
-        will: 5
+        will: 5,
+        reward: 10
     }
 };
 
@@ -218,6 +229,7 @@ function randomizeEnemyStats() {
     enemyDexterity = e.minDex + Math.floor(Math.random() * 10) + e.dexPotential;
     enemyDefense = e.defense;
     enemyWill = e.will;
+    reward = e.reward;
 }
 
 function chooseClass() {
@@ -264,6 +276,7 @@ function updateStats() {
     document.getElementById("playerDex").innerHTML = playerDexterity;
     document.getElementById("playerDef").innerHTML = playerDefense;
     document.getElementById("playerWill").innerHTML = playerWill;
+    document.getElementById("playerGold").innerHTML = playerGold;
 
     document.getElementById("enemyName").innerHTML = enemyName;
     document.getElementById("enemyHp").innerHTML = enemyHealth;
@@ -272,6 +285,7 @@ function updateStats() {
     document.getElementById("enemyDex").innerHTML = enemyDexterity;
     document.getElementById("enemyDef").innerHTML = enemyDefense;
     document.getElementById("enemyWill").innerHTML = enemyWill;
+    document.getElementById("enemyReward").innerHTML = reward;
 
     document.getElementById("ability1").innerHTML = abilities[classChoice].ability1.name + " cd: " + ability1Cooldown;
     document.getElementById("ability2").innerHTML = abilities[classChoice].ability2.name + " cd: " + ability2Cooldown;
@@ -297,12 +311,15 @@ function playerAttack(attackFunction, attackName) {
     updateStats();
     
     if (enemyHealth <= 0) {
+    playerGold += reward
+    document.getElementById("battleLog").innerHTML += "Player defeated " + enemyName + "<br>==============================<br><br>";
         alert("Player defeated " + enemyName);
         console.log("Battle end");
         newEnemy();
     } else {
         enemyTurn();
     }
+    savePlayerData();
 }
 
 function enemyTurn() {
@@ -339,10 +356,12 @@ let attack = enemyAttacks[randomIndex];
     console.log("Enemy used " + attack.name + " and dealt " + damage + " damage!");
     document.getElementById("battleLog").innerHTML += "Enemy used " + attack.name + " and dealt " + damage + " damage!<br><br>";
     
+    savePlayerData();
     lowerCooldowns();
     updateStats();
     
     if (playerHealth <= 0) {
+        deletePlayerData()
         alert("Player lost");
         console.log("Battle end");
     }
@@ -358,6 +377,13 @@ function newEnemy(){
     ability1Cooldown = 0;
     ability2Cooldown = 0;
     ability3Cooldown = 0;
+
+    poisonDuration = 0;
+    burnDuration = 0;
+    bleedDuration = 0;
+    stunDuration = 0;
+    regenerationDuration = 0;
+    decayDuration = 0;
 
     updateStats();
 }
@@ -486,6 +512,18 @@ defensiveAbility3Button.addEventListener("click", function() {
     enemyTurn();
 });
 
+fleeButton.addEventListener("click", function() {
+    savePlayerData();
+    let fleeChance = Math.floor(Math.random() * 100);
+    
+    if (fleeChance > 30) {
+        alert("You escaped successfully!");
+        window.location.href = "town.html";
+    } else {
+        document.getElementById("battleLog").innerHTML += "Failed to flee!<br>";
+        enemyTurn();
+    }
+});
 // ============================================= Effect Icons =============================================
 function updatePlaterEffectIcons() {
     let container = document.getElementById("playerEffectsContainer");
@@ -554,14 +592,66 @@ function addPlayerEffectIcon(type, name, description, duration) {
 // ============================================= Game Controller =============================================
 
 function gameController() {
-    chooseClass();
+    let dataExists = loadPlayerData();
+    
+    if (!dataExists) {
+        chooseClass();
+        randomizeStats();
+        savePlayerData();
+    }
+    
     getRandomEnemy();
-    randomizeStats();
     randomizeEnemyStats();
     getEnemyAttacks();
     updateStats();    
-}
+} 
+
+// ============================================= Save & Load =============================================
+
+function savePlayerData() {
+    let playerData = {
+        classChoice: classChoice,
+        health: playerHealth,
+        intelligence: playerIntelligence,
+        strength: playerStrength,
+        dexterity: playerDexterity,
+        defense: playerDefense,
+        will: playerWill,
+        gold: playerGold
+    };
     
+    localStorage.setItem("playerData", JSON.stringify(playerData));
+    console.log("Player data saved");
+}
+
+function loadPlayerData() {
+    let data = localStorage.getItem("playerData");
+    
+    if (data) {
+        let playerData = JSON.parse(data);
+        
+        classChoice = playerData.classChoice;
+        playerHealth = playerData.health;
+        playerIntelligence = playerData.intelligence;
+        playerStrength = playerData.strength;
+        playerDexterity = playerData.dexterity;
+        playerDefense = playerData.defense;
+        playerWill = playerData.will;
+        playerGold = playerData.gold;
+        
+        console.log("Player data loaded");
+        return true;
+    }
+    
+    return false;
+}
+
+function deletePlayerData() {
+    if (confirm("Are you sure you want to start a new game? All progress will be lost!")) {
+        localStorage.removeItem("playerData");
+        window.location.reload();
+    }
+}
 // ============================================= Game Start =============================================
 
 gameController();

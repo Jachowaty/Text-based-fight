@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Town</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="layout">
+        <div class="main-row">
+            <div class="col">
+                <div class="col-header">Player Info</div>
+                <div class="col-content">
+                    <table>
+                        <tr class="table-header">
+                            <td colspan="2" id="playerClass">Stats</td>
+                        </tr>
+                        <tr>
+                            <td>HP:</td>
+                            <td id="playerHp"></td>
+                        </tr>
+                        <tr>
+                            <td>Int:</td>
+                            <td id="playerInt"></td>
+                        </tr>
+                        <tr>
+                            <td>Str:</td>
+                            <td id="playerStr"></td>
+                        </tr>
+                        <tr>
+                            <td>Dex:</td>
+                            <td id="playerDex"></td>
+                        </tr>
+                        <tr>
+                            <td>Def:</td>
+                            <td id="playerDef"></td>
+                        </tr>
+                        <tr>
+                            <td>Will:</td>
+                            <td id="playerWill"></td>
+                        </tr>
+                        <tr>
+                            <td>Gold:</td>
+                            <td id="playerGold"></td>
+                        </tr>
+                    </table>
+                    <button class="delete-data-button" onclick="newGame()" title="WARNING: This will delete all your progress!">🗑️</button>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="col-header">Town</div>
+                <div class="col-content">
+                    <div class="action-section">
+                        <div class="section-header">Locations</div>
+                        <div class="button-grid">
+                            <button onclick="window.location.href='battle.html'">Go to Battle</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="town.js"></script>
+</body>
+</html>
