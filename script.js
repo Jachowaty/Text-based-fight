@@ -690,7 +690,10 @@ function loadPlayerData() {
 }
 
 function deletePlayerData() {
-    if (confirm("Are you sure you want to start a new game? All progress will be lost!")) {
+    if (playerHealth <= 0 ) {
+        localStorage.removeItem("playerData");
+        window.location.reload();
+    }else if (confirm("Are you sure you want to start a new game? All progress will be lost!")){
         localStorage.removeItem("playerData");
         window.location.reload();
     }
