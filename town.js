@@ -22,6 +22,7 @@ function loadPlayerData() {
         playerWill = playerData.will;
         playerGold = playerData.gold;
         
+        console.log("[LOAD] Player data loaded");
         return true;
     }
     
@@ -41,7 +42,7 @@ function savePlayerData() {
     };
     
     localStorage.setItem("playerData", JSON.stringify(playerData));
-    console.log("Player data saved");
+    console.log("[SAVE] Player data saved");
 }
 
 function updateStats() {
