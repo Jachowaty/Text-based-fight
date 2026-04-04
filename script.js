@@ -247,23 +247,24 @@ function chooseClass() {
         classChoice = "Warrior";
     }
     
-    console.log("Class: " + classChoice);
+    console.log("[SETUP] Class: " + classChoice);
 }
 
 function getRandomEnemy() {
     let enemyNames = Object.keys(enemies);  
     let randomIndex = Math.floor(Math.random() * enemyNames.length);
     enemyName = enemyNames[randomIndex];
-    console.log("Enemy: " + enemyName);
+    console.log("[SETUP] Enemy: " + enemyName);
 }
 
 function getEnemyAttacks() {
-        enemyAttacks.push(enemyClassAbilities[enemyClass].ability1);
-        enemyAttacks.push(enemyClassAbilities[enemyClass].ability2);
-        enemyAttacks.push(enemyTypeAbilities[enemyType].ability1);
-        enemyAttacks.push(enemyTypeAbilities[enemyType].ability2);
+    enemyAttacks = [];
+    enemyAttacks.push(enemyClassAbilities[enemyClass].ability1);
+    enemyAttacks.push(enemyClassAbilities[enemyClass].ability2);
+    enemyAttacks.push(enemyTypeAbilities[enemyType].ability1);
+    enemyAttacks.push(enemyTypeAbilities[enemyType].ability2);
 
-        console.log("Enemy attacks: " + enemyAttacks.map(a => a.name).join(", "));
+    console.log("[SETUP] Enemy attacks: " + enemyAttacks.map(a => a.name).join(", "));
 
     return enemyAttacks;
 }
@@ -316,16 +317,16 @@ function playerAttack(attackFunction, attackName) {
     let damage = attackFunction() + bonusDamage;
     bonusDamage = 0;
     enemyHealth -= damage;
-    console.log("Used " + attackName + " and dealt " + damage + " damage");
+    console.log("[PLAYER] Used " + attackName + " | Damage: " + damage);
     addBattleLog("Player used " + attackName + " and dealt " + damage + " damage!<br>");
     activateEffect();
     updateStats();
     
     if (enemyHealth <= 0) {
-    playerGold += reward
-    addBattleLog("Player defeated " + enemyName + "<br>==============================<br><br>");
+        playerGold += reward;
+        addBattleLog("Player defeated " + enemyName + "<br>==============================<br><br>");
         alert("Player defeated " + enemyName);
-        console.log("Battle end");
+        console.log("[BATTLE] ====== Enemy defeated ======");
         newEnemy();
     } else {
         enemyTurn();
@@ -334,12 +335,12 @@ function playerAttack(attackFunction, attackName) {
 }
 
 function enemyTurn() {
-let randomIndex = Math.floor(Math.random() * enemyAttacks.length);
-let attack = enemyAttacks[randomIndex];
+    let randomIndex = Math.floor(Math.random() * enemyAttacks.length);
+    let attack = enemyAttacks[randomIndex];
 
     if (stunDuration > 0) {
         addBattleLog("Enemy is stunned<br><br>");
-        console.log("Enemy is stunned");
+        console.log("[ENEMY] Stunned");
         stunDuration--;
         lowerCooldowns();
         updateStats();
@@ -349,7 +350,7 @@ let attack = enemyAttacks[randomIndex];
     let damage;
     if (nullifyNextAttack) {
         damage = 0;
-        console.log("Enemy attack was nullified!");
+        console.log("[ENEMY] Attack nullified");
         addBattleLog("Enemy attack was nullified!<br><br>");
         lowerCooldowns();
         updateStats();
@@ -364,7 +365,7 @@ let attack = enemyAttacks[randomIndex];
     if (damage < 0) damage = 0;
 
     playerHealth -= damage;
-    console.log("Enemy used " + attack.name + " and dealt " + damage + " damage!");
+    console.log("[ENEMY] Used " + attack.name + " | Damage: " + damage);
     addBattleLog("Enemy used " + attack.name + " and dealt " + damage + " damage!<br><br>");
     
     savePlayerData();
@@ -372,12 +373,11 @@ let attack = enemyAttacks[randomIndex];
     updateStats();
     
     if (playerHealth <= 0) {
-        deletePlayerData()
+        deletePlayerData();
         alert("Player lost");
-        console.log("Battle end");
+        console.log("[BATTLE] ====== Player defeated ======");
     }
     reducedDamage = 0;
-
 }
 
 function newEnemy(){
@@ -437,17 +437,17 @@ function activateEffect() {
     }
 
     if (bonusDefenseDuration > 0){
-        bonusDefense = 5
-        bonusDefenseDuration--
+        bonusDefense = 5;
+        bonusDefenseDuration--;
     }else{
-        bonusDefense = 0
+        bonusDefense = 0;
     }
 
     if (bonusWillDuration > 0){
-        bonusWill = 5
-        bonusWillDuration--
+        bonusWill = 5;
+        bonusWillDuration--;
     }else{
-        bonusWill = 0
+        bonusWill = 0;
     }
 }
 
@@ -500,13 +500,13 @@ defensiveAbility1Button.addEventListener("click", function() {
     }else {
         let ability = defensiveAbilities[classChoice].ability1;
         defensiveAbility1Cooldown = defensiveAbilities[classChoice].ability1.cooldown + 1;
-        console.log(ability.name + " nullify chance: " + ability.nullifyChance());
+        console.log("[DEFENSE] " + ability.name + " | Nullify chance: " + ability.nullifyChance());
         if (ability.nullifyChance() > 85) {
             nullifyNextAttack = true;
-            console.log("Next attack will be nullified!");
+            console.log("[DEFENSE] Success - Next attack nullified");
             addBattleLog(ability.name + " worked perfectly and will nullify the next attack<br>");
         }else {
-            console.log(ability.name + " failed to nullify the attack.");
+            console.log("[DEFENSE] Partial - Damage reduced");
             addBattleLog(ability.name + " will decrease the next damage taken<br>");
             reducedDamage += 15;
         }
@@ -522,14 +522,14 @@ defensiveAbility2Button.addEventListener("click", function() {
     }else {
         let ability = defensiveAbilities[classChoice].ability2;
         defensiveAbility2Cooldown = defensiveAbilities[classChoice].ability2.cooldown + 1;
-        console.log(ability.name + " nullify chance: " + ability.nullifyChance());
+        console.log("[DEFENSE] " + ability.name + " | Nullify chance: " + ability.nullifyChance());
         if (ability.nullifyChance() > 50) {
             nullifyNextAttack = true;
             bonusDamage += 5;
-            console.log("Next attack will be nullified!");
+            console.log("[DEFENSE] Success - Next attack nullified + bonus damage");
             addBattleLog(ability.name + " was successful and will nullify the next attack and grant bonus damage<br>");
         } else {
-            console.log(ability.name + " failed.");
+            console.log("[DEFENSE] Failed");
             addBattleLog(ability.name + " failed.<br>");
         }
     }
@@ -555,14 +555,18 @@ fleeButton.addEventListener("click", function() {
     let fleeChance = Math.floor(Math.random() * 100);
     
     if (fleeChance > 30) {
+        console.log("[BATTLE] Fled successfully");
         alert("You escaped successfully!");
         window.location.href = "town.html";
     } else {
+        console.log("[BATTLE] Flee failed");
         addBattleLog("Failed to flee!<br>");
         enemyTurn();
     }
 });
+
 // ============================================= Effect Icons =============================================
+
 function updatePlaterEffectIcons() {
     let container = document.getElementById("playerEffectsContainer");
     container.innerHTML = "";
@@ -627,6 +631,7 @@ function addPlayerEffectIcon(type, name, description, duration) {
     
     container.appendChild(icon);
 }
+
 // ============================================= Game Controller =============================================
 
 function gameController() {
@@ -659,7 +664,7 @@ function savePlayerData() {
     };
     
     localStorage.setItem("playerData", JSON.stringify(playerData));
-    console.log("Player data saved");
+    console.log("[SAVE] Player data saved");
 }
 
 function loadPlayerData() {
@@ -677,7 +682,7 @@ function loadPlayerData() {
         playerWill = playerData.will;
         playerGold = playerData.gold;
         
-        console.log("Player data loaded");
+        console.log("[LOAD] Player data loaded");
         return true;
     }
     
@@ -690,6 +695,7 @@ function deletePlayerData() {
         window.location.reload();
     }
 }
+
 // ============================================= Game Start =============================================
 
 gameController();
