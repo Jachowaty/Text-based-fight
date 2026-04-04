@@ -118,7 +118,7 @@ let defensiveAbilities = {
         ability3: {
             name: "Arcane Barrier",
             action: function() {
-                playerWill += 5;
+                bonusWillDuration += 3;
             },
             cooldown: 3
         }
@@ -144,7 +144,7 @@ let defensiveAbilities = {
         ability3: {
             name: "Fortify",
             action: function() {
-                playerDefense += 5;
+                bonusDefenseDuration += 3;
             },
             cooldown: 3
         }
