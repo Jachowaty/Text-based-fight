@@ -3,6 +3,8 @@ let burnDuration = 0;
 let bleedDuration = 0;
 let stunDuration = 0;
 let regenerationDuration = 0;
+let bonusDefenseDuration = 0;
+let bonusWillDuration = 0;
 
 let decayDuration = 0;
 
@@ -37,7 +39,8 @@ function regeneration() {
     if (playerHealth > 100) playerHealth = 100;
     document.getElementById("battleLog").innerHTML += "Healed by " + heal + " health.<br>";
     console.log("Regeneration heals " + heal + " health.");
-}   
+}  
+
 
 
 //============================================= Enemy Initiated Effects =============================================

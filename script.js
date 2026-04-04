@@ -8,6 +8,8 @@ let playerDefense;
 let playerWill;
 let playerGold = 0;
 
+let bonusDefense = 0;
+let bonusWill = 0;
 let bonusDamage = 0;
 let reducedDamage = 0;
 let nullifyNextAttack = false;
@@ -284,7 +286,7 @@ function updateStats() {
     document.getElementById("playerStr").innerHTML = playerStrength;
     document.getElementById("playerDex").innerHTML = playerDexterity;
     document.getElementById("playerDef").innerHTML = playerDefense;
-    document.getElementById("playerWill").innerHTML = playerWill;
+    if(bonusWill == 0) document.getElementById("playerWill").innerHTML = playerWill; else document.getElementById("playerWill").innerHTML = (playerWill + " + " + bonusWill);
     document.getElementById("playerGold").innerHTML = playerGold;
 
     document.getElementById("enemyName").innerHTML = enemyName;
@@ -354,7 +356,7 @@ let attack = enemyAttacks[randomIndex];
         nullifyNextAttack = false;
         return;
     } else {
-        let defenseReductor = Math.max(playerDefense, playerWill);
+        let defenseReductor = Math.max((playerDefense + bonusDefense), (playerWill + bonusWill));
         let defenseReduction = 100 - defenseReductor;
         damage = Math.floor(attack.damage() * defenseReduction / 100) - reducedDamage;
     }
@@ -375,6 +377,7 @@ let attack = enemyAttacks[randomIndex];
         console.log("Battle end");
     }
     reducedDamage = 0;
+
 }
 
 function newEnemy(){
@@ -426,6 +429,25 @@ function activateEffect() {
     if (regenerationDuration > 0) {
         regeneration();
         regenerationDuration--;
+    }
+
+    if(decayDuration > 0){
+        decay();
+        decayDuration--;
+    }
+
+    if (bonusDefenseDuration > 0){
+        bonusDefense = 5
+        bonusDefenseDuration--
+    }else{
+        bonusDefense = 0
+    }
+
+    if (bonusWillDuration > 0){
+        bonusWill = 5
+        bonusWillDuration--
+    }else{
+        bonusWill = 0
     }
 }
 
