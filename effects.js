@@ -3,8 +3,8 @@ let burnDuration = 0;
 let bleedDuration = 0;
 let stunDuration = 0;
 let regenerationDuration = 0;
-let bonusDefenseDuration = 0;
-let bonusWillDuration = 0;
+let tempBonusDefenseDuration = 0;
+let tempBonusWillDuration = 0;
 
 let decayDuration = 0;
 

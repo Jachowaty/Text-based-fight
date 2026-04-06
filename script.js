@@ -15,6 +15,11 @@ let bonusDexterity = 0;
 let bonusDefense = 0;
 let bonusWill = 0;
 
+let tempBonusDefense = 0;
+let tempBonusWill = 0;
+let totalBonusDefense = 0;
+let totalBonusWill = 0;
+
 let bonusDamage = 0;
 let reducedDamage = 0;
 let nullifyNextAttack = false;
@@ -299,8 +304,8 @@ function updateStats() {
     document.getElementById("playerInt").innerHTML = playerIntelligence;
     document.getElementById("playerStr").innerHTML = playerStrength;
     document.getElementById("playerDex").innerHTML = playerDexterity;
-    document.getElementById("playerDef").innerHTML = playerDefense;
-    if(bonusWill == 0) document.getElementById("playerWill").innerHTML = playerWill; else document.getElementById("playerWill").innerHTML = (playerWill + " + " + bonusWill);
+    if(totalBonusDefense == 0) document.getElementById("playerDef").innerHTML = playerDefense; else document.getElementById("playerDef").innerHTML = (playerDefense + " + " + totalBonusDefense);
+    if(totalBonusWill == 0) document.getElementById("playerWill").innerHTML = playerWill; else document.getElementById("playerWill").innerHTML = (playerWill + " + " + totalBonusWill);
     document.getElementById("playerGold").innerHTML = playerGold;
 
     document.getElementById("enemyName").innerHTML = enemyName;
@@ -370,7 +375,8 @@ function enemyTurn() {
         nullifyNextAttack = false;
         return;
     } else {
-        let defenseReductor = Math.max((playerDefense + bonusDefense), (playerWill + bonusWill));
+        getTotalBonusStats()
+        let defenseReductor = Math.max((playerDefense + totalBonusDefense), (playerWill + totalBonusWill));
         let defenseReduction = 100 - defenseReductor;
         damage = Math.floor(attack.damage() * defenseReduction / 100) - reducedDamage;
     }
@@ -409,6 +415,11 @@ function newEnemy(){
     stunDuration = 0;
     regenerationDuration = 0;
     decayDuration = 0;
+
+    tempBonusDefenseDuration = 0;
+    tempBonusWillDuration = 0;
+    tempBonusDefense = 0;
+    tempBonusWill = 0;
 
     updateStats();
 }
@@ -449,19 +460,26 @@ function activateEffect() {
         decayDuration--;
     }
 
-    if (bonusDefenseDuration > 0){
-        bonusDefense = 5;
-        bonusDefenseDuration--;
+    getTotalBonusStats()
+
+    if (tempBonusDefenseDuration > 0){
+        tempBonusDefense = 5;
+        tempBonusDefenseDuration--;
     }else{
-        bonusDefense = 0;
+        tempBonusDefense = 0;
     }
 
-    if (bonusWillDuration > 0){
-        bonusWill = 5;
-        bonusWillDuration--;
+    if (tempBonusWillDuration > 0){
+        tempBonusWill = 5;
+        tempBonusWillDuration--;
     }else{
-        bonusWill = 0;
+        tempBonusWill = 0;
     }
+}
+
+function getTotalBonusStats(){
+    totalBonusDefense = tempBonusDefense + bonusDefense
+    totalBonusWill = tempBonusWill + bonusWill
 }
 
 // ============================================= Button Event Listeners =============================================

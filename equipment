@@ -1,5 +1,8 @@
 let armour = {
     "Helmet":{
+        helmet0:{
+            name: "none"
+        },
         helmet1:{
             name: "Leather cap",
             bonus: function(){
@@ -8,6 +11,9 @@ let armour = {
         }
     },
     "Chestpiece":{
+        chestpiece0:{
+            name: "none"
+        },
         chestpiece1:{
             name: "Leather armor",
             bonus: function(){
@@ -17,6 +23,9 @@ let armour = {
         }
     },
     "Leggings":{
+        leggings0:{
+            name: "none"
+        },
         leggings1:{
             name: "Leather leggings",
             bonus: function(){
@@ -25,6 +34,9 @@ let armour = {
         }
     },
     "Boots":{
+        boots0:{
+            name: "none"
+        },
         boots1:{
             name: "Leather boots",
             bonus: function(){
@@ -33,4 +45,9 @@ let armour = {
             }   
         }
     }
+}
+
+
+function equipItem(item) {
+    
 }
