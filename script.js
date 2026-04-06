@@ -8,8 +8,13 @@ let playerDefense;
 let playerWill;
 let playerGold = 0;
 
+let bonusHealth = 0;
+let bonusIntelligence = 0;
+let bonusStrength = 0;
+let bonusDexterity = 0;
 let bonusDefense = 0;
 let bonusWill = 0;
+
 let bonusDamage = 0;
 let reducedDamage = 0;
 let nullifyNextAttack = false;
@@ -27,6 +32,14 @@ let reward;
 let enemyAttacks = [];
 
 let classChoice;
+
+let equipped = {
+    "Helmet": null,
+    "Chestpiece": null,
+    "Leggings": null,
+    "Boots": null
+};
+
 
 // ============================================= Buttons =============================================
 

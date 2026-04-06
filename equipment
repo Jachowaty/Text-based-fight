@@ -1,0 +1,36 @@
+let armour = {
+    "Helmet":{
+        helmet1:{
+            name: "Leather cap",
+            bonus: function(){
+                bonusDefense += 1
+            }
+        }
+    },
+    "Chestpiece":{
+        chestpiece1:{
+            name: "Leather armor",
+            bonus: function(){
+                bonusDefense += 2
+                bonusDexterity += 1
+            }
+        }
+    },
+    "Leggings":{
+        leggings1:{
+            name: "Leather leggings",
+            bonus: function(){
+                bonusDefense += 1
+            }
+        }
+    },
+    "Boots":{
+        boots1:{
+            name: "Leather boots",
+            bonus: function(){
+                bonusDefense += 1
+                bonusDexterity += 2
+            }   
+        }
+    }
+}
